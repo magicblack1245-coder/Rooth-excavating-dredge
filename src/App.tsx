@@ -1,6 +1,5 @@
 import { FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowRight,
   Asterisk,
   Check,
@@ -28,6 +27,8 @@ const logo = '/image copy.png';
 const localExcavator = '/image copy 2.png';
 const localDredging = '/image copy 3.png';
 const localClearing = '/image copy 4.png';
+
+const projectPhoto = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2F0379fe4597704bf28b1d949d2e08d93f%2F${id}?format=webp&width=800`;
 
 const pexels = (id: number, ext = 'jpeg') => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&w=1600`;
 
@@ -118,6 +119,16 @@ const galleryItems: GalleryItem[] = [
   { title: 'Pond and waterway work', category: 'Dredging', image: localDredging, alt: 'Yellow excavator dredging along a wooded pond', local: true },
   { title: 'Clearing a path forward', category: 'Land Clearing', image: localClearing, alt: 'Cleared field with brush gathered at the edge', local: true },
   { title: 'Earthmoving in action', category: 'Dozing', image: stockImages.bulldozer, alt: 'Bulldozer moving earth on a construction site' },
+  { title: 'Rock-lined pond bank', category: 'Excavating', image: projectPhoto('69d8263bd58245a1ba62575f0ed42409'), alt: 'Pond with a new rock-lined bank and a picnic table in the foreground', local: true },
+  { title: 'Seeded wooded hillside', category: 'Hydro Seeding', image: projectPhoto('6a0e1de60b624e05960351c5b9a759b0'), alt: 'Freshly hydro seeded hillside among trees', local: true },
+  { title: 'Hydro seeding in progress', category: 'Hydro Seeding', image: projectPhoto('1539e121455c48ac83af61051af9bcb1'), alt: 'Hydro seed mixture being sprayed over prepared soil', local: true },
+  { title: 'Pond bank grading', category: 'Dozing', image: projectPhoto('a2ac101d7817483d9aca91284f17d0a4'), alt: 'Pickup truck on a freshly graded pond bank', local: true },
+  { title: 'Staging rock for the shoreline', category: 'Excavating', image: projectPhoto('72e3a9d9252b45feb6a8d85b8b380258'), alt: 'Rows of rock piles along a graded pond bank', local: true },
+  { title: 'Long-reach creek dredging', category: 'Dredging', image: projectPhoto('c47b75d214c042f5ad3fb66cf1cd1bc8'), alt: 'Long-reach excavator dredging a wooded creek', local: true },
+  { title: 'Shoreline riprap', category: 'Excavating', image: projectPhoto('b2737eb440ff4ce0981ab30eb1cc21b2'), alt: 'Rock riprap placed along a pond shoreline', local: true },
+  { title: 'Pond muck removal', category: 'Dredging', image: projectPhoto('ce1fed86e8fd4f96b2fe5a583f7a9a66'), alt: 'Long-reach excavator removing muck from a pond lined with pine trees', local: true },
+  { title: 'Opening up new ground', category: 'Land Clearing', image: projectPhoto('98380665cc4c447993b3b8578cb38914'), alt: 'Excavator working on a cleared hillside next to a tree line', local: true },
+  { title: 'Dredging at sunset', category: 'Dredging', image: '/project-sunset-dredging.webp', alt: 'View from an excavator cab of dredging work at sunset', local: true },
   { title: 'Site preparation', category: 'Excavating', image: stockImages.excavator, alt: 'Yellow excavator working on a gravel construction site' },
   { title: 'Waterfront excavation', category: 'Dredging', image: stockImages.dredging, alt: 'Dredging barge working on open water' },
   { title: 'Making room for growth', category: 'Land Clearing', image: stockImages.land, alt: 'Bulldozer working in a rural landscape' },
@@ -353,8 +364,6 @@ function LatestWork({ navigate }: { navigate: (path: string) => void }) {
   return <section className="latest-section section-wrap"><SectionHeading eyebrow="Selected work" title="Our Work in Action" align="center" /><div className="latest-grid">{galleryItems.slice(0, 4).map((item) => <button key={item.title} className="work-card" onClick={() => navigate('/projects')}><span><img src={item.image} alt={item.alt} loading="lazy" /></span><small>{item.category}</small><strong>{item.title}</strong></button>)}</div><ButtonLink secondary onClick={() => navigate('/projects')}>Explore projects</ButtonLink></section>;
 }
 
-function ArrowUpRightIcon() { return <ArrowDownRight size={16} className="rotate-arrow" />; }
-
 function Feature({ icon: Icon, title, text }: { icon: typeof Compass; title: string; text: string }) {
   return <div className="feature"><div className="feature-icon"><Icon size={18} /></div><div><h3>{title}</h3><p>{text}</p></div></div>;
 }
@@ -363,8 +372,8 @@ function ServiceArea({ navigate }: { navigate: (path: string) => void }) {
   return <section className="area-section"><div className="section-wrap area-inner"><div className="area-copy"><Eyebrow>Where we work</Eyebrow><h2>Proudly serving<br /><span>four states.</span></h2><p>Based in Joy, Illinois, Rooth Excavating serves customers throughout Illinois, Iowa, Missouri, and Western Indiana.</p><ButtonLink onClick={() => navigate('/contact')}>Discuss your project</ButtonLink></div><div className="area-map" aria-label="Service area map illustration"><div className="map-grid" /><div className="map-state state-il"><span>IL</span></div><div className="map-state state-ia"><span>IA</span></div><div className="map-state state-mo"><span>MO</span></div><div className="map-state state-in"><span>IN</span></div><div className="map-pin"><MapPin size={20} /><span>Joy, IL</span></div></div></div></section>;
 }
 
-function GalleryTile({ item, large = false, onClick }: { item: GalleryItem; large?: boolean; onClick?: () => void }) {
-  return <button className={`gallery-tile ${large ? 'large' : ''}`} onClick={onClick} aria-label={`View ${item.title}`}><img src={item.image} alt={item.alt} loading="lazy" /><span className="gallery-tile-overlay"><small>{item.category}</small><strong>{item.title}</strong><ArrowUpRightIcon /></span></button>;
+function GalleryTile({ item, onClick }: { item: GalleryItem; onClick?: () => void }) {
+  return <button className="gallery-tile" onClick={onClick} aria-label={`View ${item.title}`}><img src={item.image} alt={item.alt} loading="lazy" /></button>;
 }
 
 function FinalCta({ navigate }: { navigate: (path: string) => void }) {
@@ -393,7 +402,7 @@ function ProjectsPage({ navigate }: { navigate: (path: string) => void }) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
   const filtered = useMemo(() => filter === 'All' ? galleryItems : galleryItems.filter((item) => item.category === filter), [filter]);
   const filters: GalleryFilter[] = ['All', 'Dozing', 'Excavating', 'Dredging', 'Hydro Seeding', 'Land Clearing'];
-  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={stockImages.sunsetCranes} word="projects" /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} large={item === filtered[0]} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
+  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={stockImages.sunsetCranes} word="projects" /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
 }
 
 function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void }) {
