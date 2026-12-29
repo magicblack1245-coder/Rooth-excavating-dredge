@@ -1,6 +1,5 @@
 import { FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowRight,
   Asterisk,
   Check,
@@ -365,8 +364,6 @@ function LatestWork({ navigate }: { navigate: (path: string) => void }) {
   return <section className="latest-section section-wrap"><SectionHeading eyebrow="Selected work" title="Our Work in Action" align="center" /><div className="latest-grid">{galleryItems.slice(0, 4).map((item) => <button key={item.title} className="work-card" onClick={() => navigate('/projects')}><span><img src={item.image} alt={item.alt} loading="lazy" /></span><small>{item.category}</small><strong>{item.title}</strong></button>)}</div><ButtonLink secondary onClick={() => navigate('/projects')}>Explore projects</ButtonLink></section>;
 }
 
-function ArrowUpRightIcon() { return <ArrowDownRight size={16} className="rotate-arrow" />; }
-
 function Feature({ icon: Icon, title, text }: { icon: typeof Compass; title: string; text: string }) {
   return <div className="feature"><div className="feature-icon"><Icon size={18} /></div><div><h3>{title}</h3><p>{text}</p></div></div>;
 }
@@ -375,8 +372,8 @@ function ServiceArea({ navigate }: { navigate: (path: string) => void }) {
   return <section className="area-section"><div className="section-wrap area-inner"><div className="area-copy"><Eyebrow>Where we work</Eyebrow><h2>Proudly serving<br /><span>four states.</span></h2><p>Based in Joy, Illinois, Rooth Excavating serves customers throughout Illinois, Iowa, Missouri, and Western Indiana.</p><ButtonLink onClick={() => navigate('/contact')}>Discuss your project</ButtonLink></div><div className="area-map" aria-label="Service area map illustration"><div className="map-grid" /><div className="map-state state-il"><span>IL</span></div><div className="map-state state-ia"><span>IA</span></div><div className="map-state state-mo"><span>MO</span></div><div className="map-state state-in"><span>IN</span></div><div className="map-pin"><MapPin size={20} /><span>Joy, IL</span></div></div></div></section>;
 }
 
-function GalleryTile({ item, large = false, onClick }: { item: GalleryItem; large?: boolean; onClick?: () => void }) {
-  return <button className={`gallery-tile ${large ? 'large' : ''}`} onClick={onClick} aria-label={`View ${item.title}`}><img src={item.image} alt={item.alt} loading="lazy" /><span className="gallery-tile-overlay"><small>{item.category}</small><strong>{item.title}</strong><ArrowUpRightIcon /></span></button>;
+function GalleryTile({ item, onClick }: { item: GalleryItem; onClick?: () => void }) {
+  return <button className="gallery-tile" onClick={onClick} aria-label={`View ${item.title}`}><img src={item.image} alt={item.alt} loading="lazy" /></button>;
 }
 
 function FinalCta({ navigate }: { navigate: (path: string) => void }) {
@@ -405,7 +402,7 @@ function ProjectsPage({ navigate }: { navigate: (path: string) => void }) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
   const filtered = useMemo(() => filter === 'All' ? galleryItems : galleryItems.filter((item) => item.category === filter), [filter]);
   const filters: GalleryFilter[] = ['All', 'Dozing', 'Excavating', 'Dredging', 'Hydro Seeding', 'Land Clearing'];
-  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={stockImages.sunsetCranes} word="projects" /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} large={item === filtered[0]} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
+  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={stockImages.sunsetCranes} word="projects" /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
 }
 
 function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void }) {
