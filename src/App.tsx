@@ -30,6 +30,8 @@ const localClearing = '/image copy 4.png';
 
 const projectPhoto = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2F0379fe4597704bf28b1d949d2e08d93f%2F${id}?format=webp&width=800`;
 
+const hydroSeedingPhoto = projectPhoto('80c0cbf22e0d431b94f436110eeff453');
+
 const pexels = (id: number, ext = 'jpeg') => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&w=1600`;
 
 const stockImages = {
@@ -39,7 +41,6 @@ const stockImages = {
   mobileCrane: pexels(9906887),
   excavator: 'https://images.pexels.com/photos/27986721/pexels-photo-27986721.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   bulldozer: 'https://images.pexels.com/photos/9577586/pexels-photo-9577586.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  construction: 'https://images.pexels.com/photos/5125783/pexels-photo-5125783.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   dredging: 'https://images.pexels.com/photos/35612964/pexels-photo-35612964.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   land: 'https://images.pexels.com/photos/16075869/pexels-photo-16075869.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
 };
@@ -99,7 +100,7 @@ const services: Service[] = [
     title: 'Hydro Seeding',
     navTitle: 'Hydro Seeding',
     description: 'Efficiently distribute a seed mixture over prepared soil to establish grass and vegetation.',
-    image: stockImages.construction,
+    image: hydroSeedingPhoto,
     icon: Leaf,
     bullets: ['Residential hydro seeding', 'Large-area seeding', 'Prepared soil seeding', 'Vegetation establishment'],
   },
@@ -132,7 +133,7 @@ const galleryItems: GalleryItem[] = [
   { title: 'Site preparation', category: 'Excavating', image: stockImages.excavator, alt: 'Yellow excavator working on a gravel construction site' },
   { title: 'Waterfront excavation', category: 'Dredging', image: stockImages.dredging, alt: 'Dredging barge working on open water' },
   { title: 'Making room for growth', category: 'Land Clearing', image: stockImages.land, alt: 'Bulldozer working in a rural landscape' },
-  { title: 'Prepared soil, ready to grow', category: 'Hydro Seeding', image: stockImages.construction, alt: 'Excavator moving material on an outdoor construction site' },
+  { title: 'Prepared soil, ready to grow', category: 'Hydro Seeding', image: hydroSeedingPhoto, alt: 'Hydro seed being sprayed across bare soil on a property', local: true },
 ];
 
 const faqs = [
