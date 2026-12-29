@@ -29,6 +29,8 @@ const localExcavator = '/image copy 2.png';
 const localDredging = '/image copy 3.png';
 const localClearing = '/image copy 4.png';
 
+const projectPhoto = (id: string) => `https://cdn.builder.io/api/v1/image/assets%2F0379fe4597704bf28b1d949d2e08d93f%2F${id}?format=webp&width=800`;
+
 const pexels = (id: number, ext = 'jpeg') => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&w=1600`;
 
 const stockImages = {
@@ -118,6 +120,16 @@ const galleryItems: GalleryItem[] = [
   { title: 'Pond and waterway work', category: 'Dredging', image: localDredging, alt: 'Yellow excavator dredging along a wooded pond', local: true },
   { title: 'Clearing a path forward', category: 'Land Clearing', image: localClearing, alt: 'Cleared field with brush gathered at the edge', local: true },
   { title: 'Earthmoving in action', category: 'Dozing', image: stockImages.bulldozer, alt: 'Bulldozer moving earth on a construction site' },
+  { title: 'Rock-lined pond bank', category: 'Excavating', image: projectPhoto('69d8263bd58245a1ba62575f0ed42409'), alt: 'Pond with a new rock-lined bank and a picnic table in the foreground', local: true },
+  { title: 'Seeded wooded hillside', category: 'Hydro Seeding', image: projectPhoto('6a0e1de60b624e05960351c5b9a759b0'), alt: 'Freshly hydro seeded hillside among trees', local: true },
+  { title: 'Hydro seeding in progress', category: 'Hydro Seeding', image: projectPhoto('1539e121455c48ac83af61051af9bcb1'), alt: 'Hydro seed mixture being sprayed over prepared soil', local: true },
+  { title: 'Pond bank grading', category: 'Dozing', image: projectPhoto('a2ac101d7817483d9aca91284f17d0a4'), alt: 'Pickup truck on a freshly graded pond bank', local: true },
+  { title: 'Staging rock for the shoreline', category: 'Excavating', image: projectPhoto('72e3a9d9252b45feb6a8d85b8b380258'), alt: 'Rows of rock piles along a graded pond bank', local: true },
+  { title: 'Long-reach creek dredging', category: 'Dredging', image: projectPhoto('c47b75d214c042f5ad3fb66cf1cd1bc8'), alt: 'Long-reach excavator dredging a wooded creek', local: true },
+  { title: 'Shoreline riprap', category: 'Excavating', image: projectPhoto('b2737eb440ff4ce0981ab30eb1cc21b2'), alt: 'Rock riprap placed along a pond shoreline', local: true },
+  { title: 'Pond muck removal', category: 'Dredging', image: projectPhoto('ce1fed86e8fd4f96b2fe5a583f7a9a66'), alt: 'Long-reach excavator removing muck from a pond lined with pine trees', local: true },
+  { title: 'Opening up new ground', category: 'Land Clearing', image: projectPhoto('98380665cc4c447993b3b8578cb38914'), alt: 'Excavator working on a cleared hillside next to a tree line', local: true },
+  { title: 'Dredging at sunset', category: 'Dredging', image: '/project-sunset-dredging.webp', alt: 'View from an excavator cab of dredging work at sunset', local: true },
   { title: 'Site preparation', category: 'Excavating', image: stockImages.excavator, alt: 'Yellow excavator working on a gravel construction site' },
   { title: 'Waterfront excavation', category: 'Dredging', image: stockImages.dredging, alt: 'Dredging barge working on open water' },
   { title: 'Making room for growth', category: 'Land Clearing', image: stockImages.land, alt: 'Bulldozer working in a rural landscape' },
