@@ -29,7 +29,13 @@ const localExcavator = '/image copy 2.png';
 const localDredging = '/image copy 3.png';
 const localClearing = '/image copy 4.png';
 
+const pexels = (id: number, ext = 'jpeg') => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext}?auto=compress&cs=tinysrgb&w=1600`;
+
 const stockImages = {
+  nightExcavator: pexels(2449603, 'png'),
+  towerCranes: pexels(10143238),
+  sunsetCranes: pexels(30278762),
+  mobileCrane: pexels(9906887),
   excavator: 'https://images.pexels.com/photos/27986721/pexels-photo-27986721.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   bulldozer: 'https://images.pexels.com/photos/9577586/pexels-photo-9577586.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   construction: 'https://images.pexels.com/photos/5125783/pexels-photo-5125783.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
@@ -227,13 +233,24 @@ function Header({ page, navigate }: { page: PageKey; navigate: (path: string) =>
     { label: 'Projects', path: '/projects', page: 'projects' },
     { label: 'Contact', path: '/contact', page: 'contact' },
   ];
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const go = (path: string): void => {
     setMenuOpen(false);
     navigate(path);
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="utility-bar">
+        <a href="tel:+13095073674"><Phone size={13} /> (309) 507-3674</a>
+        <span><MapPin size={13} /> Joy, Illinois · Serving IL · IA · MO · IN</span>
+      </div>
       <div className="header-inner">
         <button className="brand" onClick={() => go('/')} aria-label="Rooth Excavating home">
           <img src={logo} alt="Rooth Excavating logo" />
@@ -245,7 +262,7 @@ function Header({ page, navigate }: { page: PageKey; navigate: (path: string) =>
           <button className="mobile-call" onClick={() => { setMenuOpen(false); window.location.href = 'tel:+13095073674'; }}><Phone size={16} /> Call now</button>
         </nav>
         <div className="header-actions">
-          <a className="header-phone" href="tel:+13095073674"><Phone size={15} /> <span>(309) 507-3674</span></a>
+          <a className="header-phone" href="tel:+13095073674" aria-label="Call (309) 507-3674"><Phone size={17} /></a>
           <button className="button button-small" onClick={() => go('/contact')}>Request a quote <ArrowRight size={15} /></button>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -282,8 +299,8 @@ function Eyebrow({ children }: { children: ReactNode }) {
   return <div className="eyebrow"><Asterisk size={13} /> {children}</div>;
 }
 
-function PageHero({ eyebrow, title, description, image }: { eyebrow: string; title: string; description: string; image: string }) {
-  return <section className="page-hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(18,18,17,.95), rgba(18,18,17,.65) 52%, rgba(18,18,17,.22)), url(${image})` }}><div className="section-wrap page-hero-inner"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p></div></section>;
+function PageHero({ eyebrow, title, description, image, word }: { eyebrow: string; title: string; description: string; image: string; word: string }) {
+  return <section className="page-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(10,10,11,.35), rgba(10,10,11,.2) 40%, rgba(10,10,11,.92)), url("${image}")` }}><span className="ghost-word" aria-hidden="true">{word}</span><div className="section-wrap page-hero-inner"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{description}</p></div></section>;
 }
 
 function SectionHeading({ eyebrow, title, children, align = 'left' }: { eyebrow: string; title: string; children?: ReactNode; align?: 'left' | 'center' }) {
@@ -291,25 +308,49 @@ function SectionHeading({ eyebrow, title, children, align = 'left' }: { eyebrow:
 }
 
 function HomePage({ navigate }: { navigate: (path: string) => void }) {
+  const featured = [services[1], services[2]];
   return <>
-    <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(18,18,17,.92), rgba(18,18,17,.57) 55%, rgba(18,18,17,.1)), url(${localExcavator})` }}>
-      <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
-      <div className="section-wrap hero-inner"><div className="hero-copy"><Eyebrow>Professional excavation & land services</Eyebrow><h1>Building the<br /><span>groundwork</span> for<br />what's next.</h1><p>From excavation and dozing to dredging, hydro seeding, and land clearing, Rooth Excavating delivers dependable land services across the region.</p><div className="hero-buttons"><ButtonLink onClick={() => navigate('/contact')}>Request a free quote</ButtonLink><a className="text-link light" href="tel:+13095073674"><Phone size={16} /> (309) 507-3674</a></div><div className="location-line"><MapPin size={16} /> Based in Joy, Illinois <span /> Serving IL · IA · MO · Western IN</div></div><div className="hero-stamp"><span>ROOTH</span><strong>EXCAVATING</strong><small>JOY, ILLINOIS</small></div></div>
-      <div className="hero-bottom"><span>01 / 01</span><span className="hero-scroll">Scroll to explore <ArrowDownRight size={16} /></span></div>
+    <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, rgba(10,10,11,.88), rgba(10,10,11,.3) 55%, rgba(10,10,11,.15)), linear-gradient(0deg, rgba(10,10,11,.75), transparent 45%), url("${stockImages.nightExcavator}")` }}>
+      <span className="ghost-word" aria-hidden="true">excavate</span>
+      <div className="section-wrap hero-inner">
+        <div className="hero-copy">
+          <p>From excavation and dozing to dredging, hydro seeding, and land clearing, Rooth Excavating delivers dependable land services across the region.</p>
+          <h1>Building the Groundwork <span>For What's Next.</span></h1>
+          <div className="hero-buttons">
+            <button className="pill-light" onClick={() => navigate('/contact')}>Request a free quote</button>
+            <button className="pill-light" onClick={() => navigate('/services')}>All services</button>
+          </div>
+        </div>
+        <div className="hero-cards">
+          {featured.map((service) => <button key={service.id} className="hero-card" onClick={() => navigate('/services')}><span className="hero-card-image"><img src={service.image} alt="" /></span><small>Our service</small><strong>{service.navTitle}</strong><em>Free quote</em></button>)}
+        </div>
+      </div>
     </section>
-    <section className="intro-section section-wrap"><div className="intro-kicker"><span className="number">01</span><span className="rule" /></div><SectionHeading eyebrow="What we do" title="Groundwork that moves projects forward." align="left"><span>Whether you're preparing land, improving existing property, or tackling challenging terrain, we bring the equipment and capability to get the work moving.</span></SectionHeading><ButtonLink secondary onClick={() => navigate('/about')}>More about us</ButtonLink></section>
-    <section className="services-section"><div className="section-wrap"><SectionHeading eyebrow="Our services" title="Built for the work ahead." align="center"><span>Versatile land and excavation services for properties throughout Illinois, Iowa, Missouri, and Western Indiana.</span></SectionHeading><div className="service-grid">{services.map((service, index) => <ServiceCard key={service.id} service={service} index={index} onClick={() => navigate('/services')} />)}</div></div></section>
-    <section className="split-section section-wrap"><div className="split-image image-frame"><img src={localDredging} alt="Excavator working at the edge of a pond" loading="lazy" /><div className="image-label"><span>Rooth Excavating</span><strong>Work that holds<br />its ground.</strong></div></div><div className="split-copy"><Eyebrow>Why Rooth</Eyebrow><h2>Reliable equipment.<br /><span>Quality groundwork.</span></h2><p>We focus on the practical details that make a property easier to use, improve, or build on. The result is straightforward service for the work in front of you.</p><div className="feature-list"><Feature icon={Compass} title="Regional coverage" text="Serving customers across four states from Joy, Illinois." /><Feature icon={Hammer} title="Versatile capabilities" text="One team for excavation, land, water, and vegetation work." /><Feature icon={Check} title="Professional approach" text="Clear communication and a focus on dependable project work." /></div><ButtonLink onClick={() => navigate('/services')}>Explore our services</ButtonLink></div></section>
+    <section className="category-section section-wrap">
+      <SectionHeading eyebrow="Find the right service" title="Explore by Service" align="center" />
+      <div className="category-grid">{services.map((service) => <button key={service.id} className="category-card" onClick={() => navigate('/services')}><strong>{service.navTitle}</strong><img src={service.image} alt="" loading="lazy" /></button>)}</div>
+    </section>
+    <section className="coverage-strip section-wrap" aria-label="Service coverage">
+      <span><MapPin size={22} /> Illinois</span><span><Compass size={22} /> Iowa</span><span><LandPlot size={22} /> Missouri</span><span><TreePine size={22} /> Western Indiana</span><span><Hammer size={22} /> Based in Joy, IL</span>
+    </section>
+    <section className="banner-grid section-wrap">
+      <PromoBanner word="dig" tag="From the ground up" title="Excavation & Site Preparation" image={stockImages.sunsetCranes} onClick={() => navigate('/services')} />
+      <PromoBanner word="flow" tag="Ponds & waterways" title="Dredging & Sediment Removal" image={stockImages.dredging} onClick={() => navigate('/services')} />
+    </section>
+    <LatestWork navigate={navigate} />
+    <section className="split-section section-wrap"><div className="split-image image-frame"><img src={stockImages.mobileCrane} alt="Mobile crane lifting a load from a truck" loading="lazy" /><div className="image-label"><span>Rooth Excavating</span><strong>Work that holds<br />its ground.</strong></div></div><div className="split-copy"><Eyebrow>Why Rooth</Eyebrow><h2>Reliable equipment.<br /><span>Quality groundwork.</span></h2><p>We focus on the practical details that make a property easier to use, improve, or build on. The result is straightforward service for the work in front of you.</p><div className="feature-list"><Feature icon={Compass} title="Regional coverage" text="Serving customers across four states from Joy, Illinois." /><Feature icon={Hammer} title="Versatile capabilities" text="One team for excavation, land, water, and vegetation work." /><Feature icon={Check} title="Professional approach" text="Clear communication and a focus on dependable project work." /></div><ButtonLink onClick={() => navigate('/services')}>Explore our services</ButtonLink></div></section>
     <ServiceArea navigate={navigate} />
-    <GalleryPreview navigate={navigate} />
     <FaqSection />
     <FinalCta navigate={navigate} />
   </>;
 }
 
-function ServiceCard({ service, index, onClick }: { service: Service; index: number; onClick: () => void }) {
-  const Icon = service.icon;
-  return <article className="service-card"><div className="service-card-image"><img src={service.image} alt={`${service.title} service`} loading="lazy" /><span className="service-number">0{index + 1}</span><div className="service-icon"><Icon size={20} /></div></div><div className="service-card-body"><h3>{service.title}</h3><p>{service.description}</p><button className="arrow-link" onClick={onClick}>Learn more <ArrowUpRightIcon /></button></div></article>;
+function PromoBanner({ word, tag, title, image, onClick }: { word: string; tag: string; title: string; image: string; onClick: () => void }) {
+  return <button className="promo-banner" onClick={onClick}><img src={image} alt="" loading="lazy" /><span className="ghost-word" aria-hidden="true">{word}</span><span className="promo-content"><span className="eyebrow"><Asterisk size={13} /> {tag}</span><span className="promo-row"><strong>{title}</strong><em>Explore services <ArrowRight size={15} /></em></span></span></button>;
+}
+
+function LatestWork({ navigate }: { navigate: (path: string) => void }) {
+  return <section className="latest-section section-wrap"><SectionHeading eyebrow="Selected work" title="Our Work in Action" align="center" /><div className="latest-grid">{galleryItems.slice(0, 4).map((item) => <button key={item.title} className="work-card" onClick={() => navigate('/projects')}><span><img src={item.image} alt={item.alt} loading="lazy" /></span><small>{item.category}</small><strong>{item.title}</strong></button>)}</div><ButtonLink secondary onClick={() => navigate('/projects')}>Explore projects</ButtonLink></section>;
 }
 
 function ArrowUpRightIcon() { return <ArrowDownRight size={16} className="rotate-arrow" />; }
@@ -322,20 +363,16 @@ function ServiceArea({ navigate }: { navigate: (path: string) => void }) {
   return <section className="area-section"><div className="section-wrap area-inner"><div className="area-copy"><Eyebrow>Where we work</Eyebrow><h2>Proudly serving<br /><span>four states.</span></h2><p>Based in Joy, Illinois, Rooth Excavating serves customers throughout Illinois, Iowa, Missouri, and Western Indiana.</p><ButtonLink onClick={() => navigate('/contact')}>Discuss your project</ButtonLink></div><div className="area-map" aria-label="Service area map illustration"><div className="map-grid" /><div className="map-state state-il"><span>IL</span></div><div className="map-state state-ia"><span>IA</span></div><div className="map-state state-mo"><span>MO</span></div><div className="map-state state-in"><span>IN</span></div><div className="map-pin"><MapPin size={20} /><span>Joy, IL</span></div></div></div></section>;
 }
 
-function GalleryPreview({ navigate }: { navigate: (path: string) => void }) {
-  return <section className="gallery-preview section-wrap"><div className="gallery-heading"><SectionHeading eyebrow="Selected work" title="See our work in action." /><ButtonLink secondary onClick={() => navigate('/projects')}>Explore projects</ButtonLink></div><div className="preview-grid"><GalleryTile item={galleryItems[0]} large /><GalleryTile item={galleryItems[1]} /><GalleryTile item={galleryItems[2]} /></div></section>;
-}
-
 function GalleryTile({ item, large = false, onClick }: { item: GalleryItem; large?: boolean; onClick?: () => void }) {
   return <button className={`gallery-tile ${large ? 'large' : ''}`} onClick={onClick} aria-label={`View ${item.title}`}><img src={item.image} alt={item.alt} loading="lazy" /><span className="gallery-tile-overlay"><small>{item.category}</small><strong>{item.title}</strong><ArrowUpRightIcon /></span></button>;
 }
 
 function FinalCta({ navigate }: { navigate: (path: string) => void }) {
-  return <section className="final-cta" style={{ backgroundImage: `linear-gradient(90deg, rgba(18,18,17,.94), rgba(18,18,17,.68)), url(${stockImages.bulldozer})` }}><div className="section-wrap final-cta-inner"><div><Eyebrow>Start a conversation</Eyebrow><h2>Have a project that<br /><span>needs groundwork?</span></h2></div><div><p>Let's talk about your property and how Rooth Excavating can help.</p><ButtonLink onClick={() => navigate('/contact')}>Request a free quote</ButtonLink></div></div></section>;
+  return <section className="final-cta" style={{ backgroundImage: `linear-gradient(90deg, rgba(10,10,11,.9), rgba(10,10,11,.45)), url("${stockImages.towerCranes}")` }}><div className="section-wrap final-cta-inner"><div><Eyebrow>Start a conversation</Eyebrow><h2>Have a project that<br /><span>needs groundwork?</span></h2></div><div><p>Let's talk about your property and how Rooth Excavating can help.</p><ButtonLink onClick={() => navigate('/contact')}>Request a free quote</ButtonLink></div></div></section>;
 }
 
 function AboutPage({ navigate }: { navigate: (path: string) => void }) {
-  return <><PageHero eyebrow="About Rooth Excavating" title="Groundwork you can count on." description="Rooth Excavating is based in Joy, Illinois, providing excavation and land services throughout Illinois, Iowa, Missouri, and Western Indiana." image={localClearing} /><section className="story-section section-wrap"><div className="story-image image-frame"><img src={localExcavator} alt="Excavator preparing a broad field" /><div className="vertical-label">JOY, ILLINOIS · ESTABLISHED FOR THE WORK AHEAD</div></div><div className="story-copy"><Eyebrow>Our company</Eyebrow><h2>Your partner for excavation & land services.</h2><p>Rooth Excavating provides a variety of land and excavation services to help property owners and customers tackle their outdoor projects. From dozing and excavation to dredging, hydro seeding, and land clearing, the company offers versatile services for different property needs.</p><p>Located in Joy, Illinois, Rooth Excavating serves a regional customer base across Illinois, Iowa, Missouri, and Western Indiana.</p><ButtonLink onClick={() => navigate('/contact')}>Contact our team</ButtonLink></div></section><section className="approach-section"><div className="section-wrap"><SectionHeading eyebrow="Our approach" title="Every project starts with the right groundwork." align="center"><span>We keep the process clear, practical, and centered on what your property needs.</span></SectionHeading><div className="approach-grid"><ApproachStep number="01" title="Understand the project" text="Learn about your property, goals, access, and requirements." /><ApproachStep number="02" title="Plan the work" text="Identify the appropriate services and project needs." /><ApproachStep number="03" title="Get to work" text="Provide the requested excavation and land services." /></div></div></section><section className="about-services section-wrap"><SectionHeading eyebrow="What we do" title="Capabilities for changing terrain." /><div className="capability-list">{services.map((service, index) => <div className="capability" key={service.id}><span>0{index + 1}</span><h3>{service.title}</h3><p>{service.description}</p><ArrowRight size={19} /></div>)}</div></section><ServiceArea navigate={navigate} /><FaqSection /></>;
+  return <><PageHero eyebrow="About Rooth Excavating" title="Groundwork you can count on." description="Rooth Excavating is based in Joy, Illinois, providing excavation and land services throughout Illinois, Iowa, Missouri, and Western Indiana." image={stockImages.towerCranes} word="about" /><section className="story-section section-wrap"><div className="story-image image-frame"><img src={localExcavator} alt="Excavator preparing a broad field" /><div className="vertical-label">JOY, ILLINOIS · ESTABLISHED FOR THE WORK AHEAD</div></div><div className="story-copy"><Eyebrow>Our company</Eyebrow><h2>Your partner for excavation & land services.</h2><p>Rooth Excavating provides a variety of land and excavation services to help property owners and customers tackle their outdoor projects. From dozing and excavation to dredging, hydro seeding, and land clearing, the company offers versatile services for different property needs.</p><p>Located in Joy, Illinois, Rooth Excavating serves a regional customer base across Illinois, Iowa, Missouri, and Western Indiana.</p><ButtonLink onClick={() => navigate('/contact')}>Contact our team</ButtonLink></div></section><section className="approach-section"><div className="section-wrap"><SectionHeading eyebrow="Our approach" title="Every project starts with the right groundwork." align="center"><span>We keep the process clear, practical, and centered on what your property needs.</span></SectionHeading><div className="approach-grid"><ApproachStep number="01" title="Understand the project" text="Learn about your property, goals, access, and requirements." /><ApproachStep number="02" title="Plan the work" text="Identify the appropriate services and project needs." /><ApproachStep number="03" title="Get to work" text="Provide the requested excavation and land services." /></div></div></section><section className="about-services section-wrap"><SectionHeading eyebrow="What we do" title="Capabilities for changing terrain." /><div className="capability-list">{services.map((service, index) => <div className="capability" key={service.id}><span>0{index + 1}</span><h3>{service.title}</h3><p>{service.description}</p><ArrowRight size={19} /></div>)}</div></section><ServiceArea navigate={navigate} /><FaqSection /></>;
 }
 
 function ApproachStep({ number, title, text }: { number: string; title: string; text: string }) {
@@ -343,7 +380,7 @@ function ApproachStep({ number, title, text }: { number: string; title: string; 
 }
 
 function ServicesPage({ navigate }: { navigate: (path: string) => void }) {
-  return <><PageHero eyebrow="Our services" title="Complete land & excavation services." description="From moving earth to preparing properties and improving landscapes, explore the services offered by Rooth Excavating." image={stockImages.excavator} /><section className="services-detail section-wrap">{services.map((service, index) => <ServiceDetail key={service.id} service={service} index={index} navigate={navigate} />)}</section><section className="question-cta section-wrap"><div><Eyebrow>Need a starting point?</Eyebrow><h2>Not sure which service<br /><span>your project needs?</span></h2></div><div><p>Tell us about your property and project. We'll help you discuss the right service for your requirements.</p><ButtonLink onClick={() => navigate('/contact')}>Contact Rooth Excavating</ButtonLink></div></section><FaqSection /></>;
+  return <><PageHero eyebrow="Our services" title="Complete land & excavation services." description="From moving earth to preparing properties and improving landscapes, explore the services offered by Rooth Excavating." image={stockImages.nightExcavator} word="services" /><section className="services-detail section-wrap">{services.map((service, index) => <ServiceDetail key={service.id} service={service} index={index} navigate={navigate} />)}</section><section className="question-cta section-wrap"><div><Eyebrow>Need a starting point?</Eyebrow><h2>Not sure which service<br /><span>your project needs?</span></h2></div><div><p>Tell us about your property and project. We'll help you discuss the right service for your requirements.</p><ButtonLink onClick={() => navigate('/contact')}>Contact Rooth Excavating</ButtonLink></div></section><FaqSection /></>;
 }
 
 function ServiceDetail({ service, index, navigate }: { service: Service; index: number; navigate: (path: string) => void }) {
@@ -356,7 +393,7 @@ function ProjectsPage({ navigate }: { navigate: (path: string) => void }) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
   const filtered = useMemo(() => filter === 'All' ? galleryItems : galleryItems.filter((item) => item.category === filter), [filter]);
   const filters: GalleryFilter[] = ['All', 'Dozing', 'Excavating', 'Dredging', 'Hydro Seeding', 'Land Clearing'];
-  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={localDredging} /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} large={item === filtered[0]} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
+  return <><PageHero eyebrow="Project gallery" title="Work that moves the earth." description="Explore heavy equipment, land preparation, excavation, and property improvement photography." image={stockImages.sunsetCranes} word="projects" /><section className="projects-section section-wrap"><div className="filter-row" role="tablist" aria-label="Project categories">{filters.map((item) => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} role="tab" aria-selected={filter === item}>{item}</button>)}</div><div className="project-grid">{filtered.map((item) => <GalleryTile key={`${item.title}-${item.category}`} item={item} large={item === filtered[0]} onClick={() => setSelected(item)} />)}</div><div className="project-note"><Sparkles size={17} /><p>Photography includes Rooth Excavating project photos and relevant construction imagery. Stock images are presented as industry visuals, not claimed completed projects.</p></div></section><section className="project-cta section-wrap"><div><Eyebrow>Have a similar project in mind?</Eyebrow><h2>Let's move your next<br /><span>project forward.</span></h2></div><ButtonLink onClick={() => navigate('/contact')}>Request a quote</ButtonLink></section><FaqSection />{selected && <Lightbox item={selected} onClose={() => setSelected(null)} />}</>;
 }
 
 function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void }) {
@@ -378,7 +415,7 @@ function ContactPage() {
     setFormError('');
     setSubmitted(true);
   };
-  return <><PageHero eyebrow="Contact Rooth Excavating" title="Let's get your project moving." description="Looking for excavation, dozing, dredging, hydro seeding, or land clearing services? Let's talk about your property." image={stockImages.bulldozer} /><section className="contact-section section-wrap"><div className="contact-info"><Eyebrow>Start here</Eyebrow><h2>Tell us what<br /><span>you're working on.</span></h2><p>Use the form to share the essentials, or reach out directly. We serve Illinois, Iowa, Missouri, and Western Indiana from our base in Joy, Illinois.</p><div className="contact-cards"><a href="tel:+13095073674"><Phone size={20} /><span><small>Phone</small><strong>(309) 507-3674</strong></span><ArrowRight size={17} /></a><a href="mailto:roothexcavating@yahoo.com"><Mail size={20} /><span><small>Email</small><strong>roothexcavating@yahoo.com</strong></span><ArrowRight size={17} /></a><div><MapPin size={20} /><span><small>Location</small><strong>Joy, Illinois 61260</strong></span></div><a href="https://www.facebook.com/profile.php?id=61593635653983" target="_blank" rel="noopener noreferrer"><Facebook size={20} /><span><small>Social</small><strong>Follow us on Facebook</strong></span><ArrowRight size={17} /></a></div></div><QuoteForm onSubmit={onSubmit} submitted={submitted} error={formError} /></section><section className="map-section section-wrap"><div className="map-heading"><Eyebrow>Service area</Eyebrow><h2>Serving the heartland.</h2><p>Based in Joy, Illinois · Serving Illinois, Iowa, Missouri & Western Indiana.</p></div><div className="map-embed"><iframe title="Map showing Joy, Illinois" src="https://www.google.com/maps?q=Joy%2C%20Illinois&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></section><FaqSection /></>;
+  return <><PageHero eyebrow="Contact Rooth Excavating" title="Let's get your project moving." description="Looking for excavation, dozing, dredging, hydro seeding, or land clearing services? Let's talk about your property." image={stockImages.towerCranes} word="contact" /><section className="contact-section section-wrap"><div className="contact-info"><Eyebrow>Start here</Eyebrow><h2>Tell us what<br /><span>you're working on.</span></h2><p>Use the form to share the essentials, or reach out directly. We serve Illinois, Iowa, Missouri, and Western Indiana from our base in Joy, Illinois.</p><div className="contact-cards"><a href="tel:+13095073674"><Phone size={20} /><span><small>Phone</small><strong>(309) 507-3674</strong></span><ArrowRight size={17} /></a><a href="mailto:roothexcavating@yahoo.com"><Mail size={20} /><span><small>Email</small><strong>roothexcavating@yahoo.com</strong></span><ArrowRight size={17} /></a><div><MapPin size={20} /><span><small>Location</small><strong>Joy, Illinois 61260</strong></span></div><a href="https://www.facebook.com/profile.php?id=61593635653983" target="_blank" rel="noopener noreferrer"><Facebook size={20} /><span><small>Social</small><strong>Follow us on Facebook</strong></span><ArrowRight size={17} /></a></div></div><QuoteForm onSubmit={onSubmit} submitted={submitted} error={formError} /></section><section className="map-section section-wrap"><div className="map-heading"><Eyebrow>Service area</Eyebrow><h2>Serving the heartland.</h2><p>Based in Joy, Illinois · Serving Illinois, Iowa, Missouri & Western Indiana.</p></div><div className="map-embed"><iframe title="Map showing Joy, Illinois" src="https://www.google.com/maps?q=Joy%2C%20Illinois&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></section><FaqSection /></>;
 }
 
 function QuoteForm({ onSubmit, submitted, error }: { onSubmit: (event: FormEvent<HTMLFormElement>) => void; submitted: boolean; error: string }) {
@@ -391,7 +428,7 @@ function FaqSection() {
 }
 
 function PrivacyPage() {
-  return <><PageHero eyebrow="Your privacy" title="Privacy policy." description="A straightforward overview of how this website handles information you choose to share." image={localClearing} /><section className="legal-section section-wrap"><Eyebrow>Effective December 2026</Eyebrow><h2>Information you choose to share</h2><p>Rooth Excavating respects your privacy. This website does not require an account and does not sell personal information.</p><h3>Quote requests</h3><p>When you use the quote form, your browser prepares an email containing the details you provide. That message is sent through your own email application to the Rooth Excavating email address.</p><h3>Website analytics and links</h3><p>External links, including the Google Maps embed and Facebook page, are governed by the privacy policies of those services. This website may use basic browser storage or technical information needed for normal operation.</p><h3>Questions</h3><p>For questions about privacy or your information, contact roothexcavating@yahoo.com.</p></section></>;
+  return <><PageHero eyebrow="Your privacy" title="Privacy policy." description="A straightforward overview of how this website handles information you choose to share." image={stockImages.sunsetCranes} word="privacy" /><section className="legal-section section-wrap"><Eyebrow>Effective December 2026</Eyebrow><h2>Information you choose to share</h2><p>Rooth Excavating respects your privacy. This website does not require an account and does not sell personal information.</p><h3>Quote requests</h3><p>When you use the quote form, your browser prepares an email containing the details you provide. That message is sent through your own email application to the Rooth Excavating email address.</p><h3>Website analytics and links</h3><p>External links, including the Google Maps embed and Facebook page, are governed by the privacy policies of those services. This website may use basic browser storage or technical information needed for normal operation.</p><h3>Questions</h3><p>For questions about privacy or your information, contact roothexcavating@yahoo.com.</p></section></>;
 }
 
 export default App;
