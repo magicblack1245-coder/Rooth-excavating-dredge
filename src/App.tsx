@@ -5,6 +5,7 @@ import {
   Check,
   CircleArrowUp,
   Compass,
+  Cylinder,
   Facebook,
   Hammer,
   LandPlot,
@@ -13,6 +14,7 @@ import {
   MapPin,
   Menu,
   Minus,
+  Mountain,
   Phone,
   Plus,
   Send,
@@ -46,7 +48,7 @@ const stockImages = {
 };
 
 type PageKey = 'home' | 'about' | 'services' | 'projects' | 'contact' | 'privacy';
-type ServiceId = 'dozing' | 'excavating' | 'dredging' | 'hydro' | 'clearing';
+type ServiceId = 'dozing' | 'excavating' | 'dredging' | 'hydro' | 'clearing' | 'tile' | 'erosion';
 type GalleryFilter = 'All' | 'Dozing' | 'Excavating' | 'Dredging' | 'Hydro Seeding' | 'Land Clearing';
 
 interface Service {
@@ -112,6 +114,24 @@ const services: Service[] = [
     image: localClearing,
     icon: TreePine,
     bullets: ['Brush removal', 'Vegetation clearing', 'Overgrown property clearing', 'Land preparation', 'Site access improvement'],
+  },
+  {
+    id: 'tile',
+    title: 'Drain Tile',
+    navTitle: 'Drain Tile',
+    description: 'Install drain tile to move excess water off fields and wet areas of your property.',
+    image: projectPhoto('bedcd46d235f416d989e4f4b154ebafb'),
+    icon: Cylinder,
+    bullets: ['Field drain tile', 'Trenching', 'Tile installation', 'Wet area drainage'],
+  },
+  {
+    id: 'erosion',
+    title: 'Erosion Control',
+    navTitle: 'Erosion Control',
+    description: 'Manage water runoff and help keep soil in place on sloped and washout-prone ground.',
+    image: projectPhoto('edabeeb4639b4259b9ed31579542cf09'),
+    icon: Mountain,
+    bullets: ['Runoff management', 'Tile inlets', 'Slope and washout repair', 'Soil stabilization'],
   },
 ];
 
@@ -220,7 +240,7 @@ function App() {
 const pageMeta: Record<PageKey, { title: string; description: string }> = {
   home: { title: 'Rooth Excavating | Joy, Illinois', description: 'Professional excavation and land services across Illinois, Iowa, Missouri, and Western Indiana.' },
   about: { title: 'About Rooth Excavating | Joy, Illinois', description: 'Learn about Rooth Excavating and the dependable groundwork services we provide across the region.' },
-  services: { title: 'Excavation Services | Rooth Excavating', description: 'Explore dozing, excavating, dredging, hydro seeding, and land clearing services.' },
+  services: { title: 'Excavation Services | Rooth Excavating', description: 'Explore dozing, excavating, dredging, hydro seeding, land clearing, drain tile, and erosion control services.' },
   projects: { title: 'Projects | Rooth Excavating', description: 'Explore heavy equipment, excavation, dredging, and land preparation photography.' },
   contact: { title: 'Request a Quote | Rooth Excavating', description: 'Talk with Rooth Excavating about your next excavation or land services project.' },
   privacy: { title: 'Privacy Policy | Rooth Excavating', description: 'Privacy information for the Rooth Excavating website.' },
